@@ -1,0 +1,97 @@
+{
+  "name": "imou-camera-manager-fire",
+  "productName": "Manager Camera AI All In One",
+  "version": "1.2.3",
+  "description": "Manager Camera AI All In One FIRE - Smart Camera Management, AI Security and All-in-One Surveillance Solution.",
+  "author": "Nguyễn Hoài Phương — NHP DIGITAL",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/nghphuong1996-beep/Manager-Camera-AI-All-In-One-FIRE.git"
+  },
+  "homepage": "https://github.com/nghphuong1996-beep/Manager-Camera-AI-All-In-One-FIRE",
+  "bugs": {
+    "url": "https://github.com/nghphuong1996-beep/Manager-Camera-AI-All-In-One-FIRE/issues"
+  },
+  "private": true,
+  "main": "dist/main/main.js",
+  "scripts": {
+    "build": "tsc -p tsconfig.main.json && tsc -p tsconfig.ui.json && vite build",
+    "start": "electron .",
+    "test": "node --test scripts/unit.test.cjs",
+    "package": "electron-builder --win nsis --x64 --publish never",
+    "smoke": "node scripts/smoke.cjs"
+  },
+  "dependencies": {
+    "@google/genai": "3.6.1",
+    "@modelcontextprotocol/sdk": "1.32.2",
+    "fast-xml-parser": "5.12.1",
+    "jpeg-js": "0.4.4",
+    "lucide-react": "0.577.0",
+    "onnxruntime-node": "1.23.2",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "ws": "8.23.0"
+  },
+  "devDependencies": {
+    "@types/node": "24.10.1",
+    "@types/react": "19.3.0",
+    "@types/react-dom": "19.3.0",
+    "@types/ws": "8.18.1",
+    "electron": "42.11.16",
+    "electron-builder": "26.18.0",
+    "typescript": "5.9.3",
+    "vite": "8.3.8"
+  },
+  "build": {
+    "appId": "vn.local.imou-camera-manager-fire",
+    "publish": null,
+    "copyright": "Copyright © 2026 Nguyễn Hoài Phương — NHP DIGITAL.",
+    "artifactName": "Manager-Camera-AI-All-In-One-FIRE-Setup-${version}-${arch}.${ext}",
+    "directories": {
+      "output": "release",
+      "buildResources": "assets"
+    },
+    "files": [
+      "dist/**/*",
+      "package.json",
+      "!**/node_modules/onnxruntime-node/bin/napi-v6/darwin/**/*",
+      "!**/node_modules/onnxruntime-node/bin/napi-v6/linux/**/*",
+      "!**/node_modules/onnxruntime-node/bin/napi-v6/win32/arm64/**/*"
+    ],
+    "extraResources": [
+      {
+        "from": "runtime",
+        "to": "runtime"
+      },
+      {
+        "from": "assets/fire.ico",
+        "to": "fire.ico"
+      }
+    ],
+    "win": {
+      "target": [
+        "nsis"
+      ],
+      "icon": "assets/fire.ico",
+      "signAndEditExecutable": false
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "installerIcon": "assets/fire.ico",
+      "uninstallerIcon": "assets/fire.ico",
+      "createDesktopShortcut": true,
+      "deleteAppDataOnUninstall": false
+    },
+    "afterPack": "./scripts/after-pack.cjs",
+    "asarUnpack": [
+      "**/node_modules/onnxruntime-node/**/*"
+    ]
+  },
+  "overrides": {
+    "onnxruntime-node": {
+      "adm-zip": "0.6.1"
+    }
+  }
+}

@@ -1,0 +1,6 @@
+* text=auto
+runtime/ffmpeg.exe filter=lfs diff=lfs merge=lfs -text
+runtime/ffprobe.exe filter=lfs diff=lfs merge=lfs -text
+*.onnx binary
+*.ico binary
+*.tar.gz binary
